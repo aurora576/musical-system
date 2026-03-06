@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>마인드루틴 | 핵심 기능 화면</title>
+    <style>
+      :root {
+        --bg: #f4f9f6;
+        --card: #ffffff;
+        --text: #14211a;
+        --muted: #5e6d64;
+        --line: #d7e5dc;
+        --primary: #2f855a;
+        --primary-soft: #e6f6ed;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Noto Sans KR", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top right, #e8f8ef, var(--bg) 40%);
+      }
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 16px 56px; }
+      .hero {
+        background: linear-gradient(135deg, #2f855a, #276749);
+        color: #fff;
+        border-radius: 18px;
+        padding: 24px;
+      }
+      .hero h1 { margin: 0 0 8px; font-size: 2rem; }
+      .hero p { margin: 0; line-height: 1.5; }
+      .grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 14px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .span-4 { grid-column: span 4; }
+      .span-8 { grid-column: span 8; }
+      .span-6 { grid-column: span 6; }
+      .span-12 { grid-column: span 12; }
+      h2 { margin: 0 0 10px; font-size: 1.08rem; }
+      .meta { color: var(--muted); font-size: 0.9rem; }
+      .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .chip {
+        background: var(--primary-soft);
+        color: #22543d;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+      .chip.active {
+        border-color: #2f855a;
+        background: #d5f0e0;
+      }
+      .missions { display: grid; gap: 8px; margin-top: 10px; }
+      .mission {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: #fbfffd;
+      }
+      textarea, button {
+        width: 100%;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-family: inherit;
+      }
+      textarea { border: 1px solid var(--line); margin-top: 8px; }
+      button {
+        border: none;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      .action-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .secondary { background: #1f2937; }
+      .insight {
+        margin-top: 10px;
+        border: 1px solid #bfe1cb;
+        background: var(--primary-soft);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+      .list {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .entry {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #f8fffb;
+        padding: 10px;
+      }
+      .entry-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .delete-btn {
+        width: auto;
+        margin-top: 0;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+        background: #991b1b;
+      }
+      .empty {
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+        color: var(--muted);
+      }
+      @media (max-width: 860px) {
+        .span-4, .span-6, .span-8, .span-12 { grid-column: 1 / -1; }
+        .action-row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <h1>마인드루틴</h1>
+        <p>욕망 진단, 맞춤 미션, 복기 일기와 AI 통찰로 행복 방향을 탐색하는 핵심 기능 화면입니다.</p>
+      </section>
+
+      <section class="grid">
+        <article class="card span-4">
+          <h2>1) 욕망/목표 진단</h2>
+          <p class="meta">현재 중요한 영역을 선택해 우선순위를 시각화합니다.</p>
+          <div class="chips" id="desireChips">
+            <button class="chip active" type="button">돈</button>
+            <button class="chip" type="button">인간관계</button>
+            <button class="chip" type="button">건강</button>
+            <button class="chip" type="button">성장</button>
+            <button class="chip" type="button">여행</button>
+          </div>
+        </article>
+
+        <article class="card span-8">
+          <h2>2) 맞춤 미션 추천</h2>
+          <p class="meta">성취형/힐링형 미션을 분리해 오늘 실행할 행동을 제시합니다.</p>
+          <div class="missions">
+            <div class="mission"><strong>성취형</strong> 오늘 30분 집중 작업 후 완료 체크</div>
+            <div class="mission"><strong>힐링형</strong> 산책 20분 + 휴식 기록 남기기</div>
+            <div class="mission"><strong>수단형(돈/관계)</strong> 지출 점검 1건, 감사 메시지 1건 보내기</div>
+          </div>
+          <button type="button">오늘 미션 시작</button>
+        </article>
+
+        <article class="card span-6">
+          <h2>3) 복기 일기</h2>
+          <p class="meta">아쉬운 점, 감사한 점, 잘한 점을 간단히 기록합니다.</p>
+          <textarea id="regretText" rows="4" placeholder="아쉬운 점을 입력하세요"></textarea>
+          <textarea id="goodText" rows="4" placeholder="감사한 점/잘한 점을 입력하세요"></textarea>
+          <div class="action-row">
+            <button type="button">복기 저장</button>
+            <button id="save-mindroutine" class="secondary" type="button">입력 저장</button>
+          </div>
+        </article>
+
+        <article class="card span-6">
+          <h2>4) AI 통찰 질문/피드백</h2>
+          <p class="meta">일기와 미션 기록을 기반으로 질문과 요약 피드백을 제공합니다.</p>
+          <div class="insight">
+            <strong>오늘의 질문</strong>
+            <div class="meta">내가 진짜 원하는 결과와 지금 행동이 일치한 순간은 언제였는가?</div>
+          </div>
+          <div class="insight">
+            <strong>요약 피드백</strong>
+            <div class="meta">성취 욕구가 높은 날입니다. 휴식 미션을 함께 유지하면 지속 가능성이 올라갑니다.</div>
+          </div>
+        </article>
+
+        <article class="card span-12">
+          <h2>저장 내역</h2>
+          <p class="meta">입력 저장 버튼으로 남긴 내용을 다시 확인할 수 있습니다.</p>
+          <div id="mindroutine-list" class="list"></div>
+        </article>
+      </section>
+    </main>
+    <script>
+      const STORAGE_KEY = "mindroutine_entries_v1";
+      const chipsWrap = document.getElementById("desireChips");
+      const saveBtn = document.getElementById("save-mindroutine");
+      const listEl = document.getElementById("mindroutine-list");
+      const regretEl = document.getElementById("regretText");
+      const goodEl = document.getElementById("goodText");
+
+      chipsWrap.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        if (!target.classList.contains("chip")) return;
+        target.classList.toggle("active");
+      });
+
+      function getEntries() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function setEntries(entries) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      function selectedDesires() {
+        return Array.from(document.querySelectorAll(".chip.active")).map(function (el) { return el.textContent; });
+      }
+
+      function formatDate(value) {
+        return new Date(value).toLocaleString("ko-KR");
+      }
+
+      function renderEntries() {
+        const entries = getEntries();
+        if (entries.length === 0) {
+          listEl.innerHTML = '<div class="empty">저장된 내용이 없습니다.</div>';
+          return;
+        }
+
+        listEl.innerHTML = entries
+          .map(function (entry) {
+            return (
+              '<div class="entry">' +
+              '<div class="entry-top">' +
+              "<strong>선택 욕망: " + entry.desires.join(", ") + "</strong>" +
+              '<button class="delete-btn" data-id="' + entry.id + '" type="button">삭제</button>' +
+              "</div>" +
+              '<div class="meta">아쉬운 점: ' + (entry.regret || "입력 없음") + "</div>" +
+              '<div class="meta">감사/잘한 점: ' + (entry.good || "입력 없음") + "</div>" +
+              '<div class="meta">저장 시각: ' + formatDate(entry.createdAt) + "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      saveBtn.addEventListener("click", function () {
+        const entry = {
+          id: Date.now(),
+          desires: selectedDesires(),
+          regret: regretEl.value.trim(),
+          good: goodEl.value.trim(),
+          createdAt: new Date().toISOString(),
+        };
+        const entries = getEntries();
+        entries.unshift(entry);
+        setEntries(entries);
+        renderEntries();
+      });
+
+      listEl.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        if (!target.classList.contains("delete-btn")) return;
+        const id = Number(target.getAttribute("data-id"));
+        const next = getEntries().filter(function (entry) { return entry.id !== id; });
+        setEntries(next);
+        renderEntries();
+      });
+
+      renderEntries();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>케어픽 | 핵심 기능 화면</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --text: #1a1f2b;
+        --muted: #5b6475;
+        --primary: #0f766e;
+        --primary-soft: #dff5f2;
+        --line: #d8dfeb;
+        --good: #0b8f5a;
+        --normal: #b7791f;
+        --bad: #b42318;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Noto Sans KR", sans-serif;
+        background: radial-gradient(circle at top left, #eafaf7, var(--bg) 42%);
+        color: var(--text);
+      }
+
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px 16px 60px;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #0f766e, #115e59);
+        color: #fff;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 14px 30px rgba(17, 94, 89, 0.22);
+      }
+
+      .hero h1 { margin: 0 0 10px; font-size: 2rem; }
+      .hero p { margin: 0; line-height: 1.5; }
+
+      .grid {
+        margin-top: 20px;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(12, 1fr);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      }
+
+      .card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+      .span-5 { grid-column: span 5; }
+      .span-7 { grid-column: span 7; }
+      .span-6 { grid-column: span 6; }
+      .span-12 { grid-column: span 12; }
+
+      label {
+        font-size: 0.9rem;
+        color: var(--muted);
+        display: block;
+        margin: 8px 0 6px;
+      }
+
+      select, input, textarea, button {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        font-family: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: var(--primary);
+        color: #fff;
+        margin-top: 10px;
+        font-weight: 700;
+      }
+
+      .action-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .secondary {
+        background: #1f2937;
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        background: var(--primary-soft);
+        color: var(--primary);
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .shop-list { display: grid; gap: 10px; }
+      .shop-item {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+
+      .shop-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .meta { font-size: 0.84rem; color: var(--muted); }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .stat {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+      }
+
+      .value { font-size: 1.4rem; font-weight: 700; }
+      .good { color: var(--good); }
+      .normal { color: var(--normal); }
+      .bad { color: var(--bad); }
+
+      .visit { display: grid; gap: 10px; }
+      .visit-item {
+        border-left: 4px solid var(--primary);
+        background: #f8fbff;
+        padding: 10px 12px;
+        border-radius: 8px;
+      }
+
+      .list {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .entry {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #f8fbff;
+        padding: 10px;
+      }
+
+      .entry-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .delete-btn {
+        width: auto;
+        margin-top: 0;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+        background: #991b1b;
+      }
+
+      .empty {
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      @media (max-width: 860px) {
+        .span-5, .span-6, .span-7, .span-12 { grid-column: 1 / -1; }
+        .action-row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <h1>케어픽</h1>
+        <p>상황과 주기에 맞는 뷰티 관리를 추천하고, 샵 후기와 방문 기록으로 관리 효과를 추적하는 화면입니다.</p>
+      </section>
+
+      <section class="grid">
+        <article class="card span-5">
+          <h2>1) 관리 종류 추천</h2>
+          <label for="goal">상황</label>
+          <select id="goal">
+            <option>면접 전</option>
+            <option>데이트 전</option>
+            <option>피부 컨디션 저하</option>
+            <option>주간 루틴 관리</option>
+          </select>
+
+          <label for="cycle">주기</label>
+          <select id="cycle">
+            <option>주 1회</option>
+            <option>2주 1회</option>
+            <option>월 1회</option>
+          </select>
+
+          <label for="type">관리 종류</label>
+          <select id="type">
+            <option>피부 진정 관리</option>
+            <option>헤어 케어</option>
+            <option>네일 케어</option>
+            <option>바디/마사지</option>
+          </select>
+
+          <button type="button">추천 받기</button>
+        </article>
+
+        <article class="card span-7">
+          <h2>2) 관리샵 추천</h2>
+          <div class="chips">
+            <span class="chip">강남구</span>
+            <span class="chip">피부관리</span>
+            <span class="chip">평점 4.5+</span>
+          </div>
+          <div class="shop-list" style="margin-top: 12px">
+            <div class="shop-item">
+              <div class="shop-top">
+                <strong>루아 에스테틱</strong>
+                <span class="meta">평점 4.8</span>
+              </div>
+              <div class="meta">진정 관리 특화 · 도보 8분</div>
+            </div>
+            <div class="shop-item">
+              <div class="shop-top">
+                <strong>온유 케어하우스</strong>
+                <span class="meta">평점 4.6</span>
+              </div>
+              <div class="meta">민감성 맞춤 코스 · 도보 12분</div>
+            </div>
+            <div class="shop-item">
+              <div class="shop-top">
+                <strong>벨라 스킨랩</strong>
+                <span class="meta">평점 4.4</span>
+              </div>
+              <div class="meta">야간 운영 · 도보 5분</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-6">
+          <h2>3) 후기 감정 결과</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="value good">62%</div>
+              <div class="meta">좋음</div>
+            </div>
+            <div class="stat">
+              <div class="value normal">27%</div>
+              <div class="meta">보통</div>
+            </div>
+            <div class="stat">
+              <div class="value bad">11%</div>
+              <div class="meta">안좋음</div>
+            </div>
+          </div>
+          <label for="review">후기 입력</label>
+          <textarea id="review" rows="3" placeholder="관리 후기를 입력하면 감정 분류 결과를 반영합니다."></textarea>
+          <div class="action-row">
+            <button type="button">후기 등록</button>
+            <button id="save-carepick" class="secondary" type="button">입력 저장</button>
+          </div>
+        </article>
+
+        <article class="card span-6">
+          <h2>4) 방문 기록 및 시간 경과 추적</h2>
+          <div class="visit">
+            <div class="visit-item">
+              <strong>03/01 피부 진정 관리</strong>
+              <div class="meta">당일 만족도: 4.7 / 5</div>
+              <div class="meta">7일 후: 트러블 감소, 유분 안정</div>
+            </div>
+            <div class="visit-item">
+              <strong>02/15 헤어 클리닉</strong>
+              <div class="meta">당일 만족도: 4.5 / 5</div>
+              <div class="meta">14일 후: 윤기 유지, 건조함 개선</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card span-12">
+          <h2>저장 내역</h2>
+          <p class="meta">저장 버튼으로 남긴 입력을 다시 확인할 수 있습니다.</p>
+          <div id="carepick-list" class="list"></div>
+        </article>
+      </section>
+    </main>
+    <script>
+      const STORAGE_KEY = "carepick_entries_v1";
+      const saveBtn = document.getElementById("save-carepick");
+      const listEl = document.getElementById("carepick-list");
+      const goalEl = document.getElementById("goal");
+      const cycleEl = document.getElementById("cycle");
+      const typeEl = document.getElementById("type");
+      const reviewEl = document.getElementById("review");
+
+      function getEntries() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function setEntries(entries) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      function formatDate(value) {
+        return new Date(value).toLocaleString("ko-KR");
+      }
+
+      function renderEntries() {
+        const entries = getEntries();
+        if (entries.length === 0) {
+          listEl.innerHTML = '<div class="empty">저장된 내용이 없습니다.</div>';
+          return;
+        }
+
+        listEl.innerHTML = entries
+          .map(function (entry) {
+            return (
+              '<div class="entry">' +
+              '<div class="entry-top">' +
+              "<strong>" + entry.type + "</strong>" +
+              '<button class="delete-btn" data-id="' + entry.id + '" type="button">삭제</button>' +
+              "</div>" +
+              '<div class="meta">상황: ' + entry.goal + " · 주기: " + entry.cycle + "</div>" +
+              '<div class="meta">후기: ' + (entry.review || "입력 없음") + "</div>" +
+              '<div class="meta">저장 시각: ' + formatDate(entry.createdAt) + "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      saveBtn.addEventListener("click", function () {
+        const entry = {
+          id: Date.now(),
+          goal: goalEl.value,
+          cycle: cycleEl.value,
+          type: typeEl.value,
+          review: reviewEl.value.trim(),
+          createdAt: new Date().toISOString(),
+        };
+        const entries = getEntries();
+        entries.unshift(entry);
+        setEntries(entries);
+        renderEntries();
+      });
+
+      listEl.addEventListener("click", function (event) {
+        const target = event.target;
+        if (!(target instanceof HTMLElement)) return;
+        if (!target.classList.contains("delete-btn")) return;
+        const id = Number(target.getAttribute("data-id"));
+        const next = getEntries().filter(function (entry) { return entry.id !== id; });
+        setEntries(next);
+        renderEntries();
+      });
+
+      renderEntries();
+    </script>
+  </body>
+</html>
